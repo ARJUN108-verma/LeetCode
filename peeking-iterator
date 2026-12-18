@@ -1,0 +1,21 @@
+
+class PeekingIterator:
+    def __init__(self, iterator):
+        self.iterator = iterator
+        self.peeked = False
+        self.value = None
+
+    def peek(self) -> int:
+        if not self.peeked:
+            self.value = self.iterator.next()
+            self.peeked = True
+        return self.value
+
+    def next(self) -> int:
+        if self.peeked:
+            self.peeked = False
+            return self.value
+        return self.iterator.next()
+
+    def hasNext(self) -> bool:
+        return self.peeked or self.iterator.hasNext()
